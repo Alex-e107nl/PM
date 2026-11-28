@@ -665,3 +665,55 @@
 .pm-pager .page-item.disabled .page-link {
   opacity: 0.45;
 }
+/*
+ * Dark mode (Bootstrap 5.3 data-bs-theme) - Selectize recipient picker (pane 3).
+ * The core selectize.bootstrap5.css hardcodes light colors (#fff backgrounds,
+ * #efefef chips, #d0d0d0 borders, #343a40 text) and its rules win the cascade
+ * over Bootstrap's var-based dark styling, so the picker stays white in dark
+ * mode. These [data-bs-theme=dark] overrides (higher specificity) restore it.
+ */
+[data-bs-theme=dark] .selectize-control .selectize-input,
+[data-bs-theme=dark] .selectize-control .selectize-input.full {
+  background-color: var(--bs-body-bg, #212529);
+  border-color: var(--bs-border-color, #495057);
+  color: var(--bs-body-color, #dee2e6);
+}
+[data-bs-theme=dark] .selectize-control .selectize-input input {
+  color: var(--bs-body-color, #dee2e6);
+}
+[data-bs-theme=dark] .selectize-control.multi .selectize-input > div {
+  background-color: var(--bs-tertiary-bg, #343a40);
+  border-color: var(--bs-border-color, #495057);
+  color: var(--bs-body-color, #dee2e6);
+}
+[data-bs-theme=dark] .selectize-control.multi .selectize-input > div.active {
+  background-color: var(--bs-primary, #0d6efd);
+  border-color: transparent;
+  color: #fff;
+}
+[data-bs-theme=dark] .selectize-dropdown {
+  background-color: var(--bs-tertiary-bg, #2b3035);
+  border-color: var(--bs-border-color, #495057);
+  color: var(--bs-body-color, #dee2e6);
+}
+[data-bs-theme=dark] .selectize-dropdown .optgroup-header {
+  background-color: transparent;
+  color: var(--bs-secondary-color, #adb5bd);
+}
+[data-bs-theme=dark] .selectize-dropdown .active:not(.selected) {
+  background-color: rgba(13, 110, 253, 0.25);
+  color: var(--bs-body-color, #dee2e6);
+}
+[data-bs-theme=dark] .selectize-dropdown .create {
+  color: rgba(222, 226, 230, 0.5);
+}
+[data-bs-theme=dark] .selectize-control .selectize-input.disabled {
+  background-color: var(--bs-secondary-bg, #2b3035);
+}
+/* Single-mode dropdown arrow (PM uses multi; kept for completeness). */
+[data-bs-theme=dark] .selectize-control.single .selectize-input:after {
+  border-color: var(--bs-body-color, #dee2e6) transparent transparent transparent;
+}
+[data-bs-theme=dark] .selectize-control.single .selectize-input.dropdown-active:after {
+  border-color: transparent transparent var(--bs-body-color, #dee2e6) transparent;
+}
