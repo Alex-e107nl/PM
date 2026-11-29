@@ -53,6 +53,7 @@ class pm_admin extends e_admin_dispatcher
 
 		'main/prefs' 		=> array('caption'=> 'LAN_PREFS', 'perm' => 'P'),
 		'main/limits'		=> array('caption'=> 'ADLAN_PM_55', 'perm' => 'P', 'icon'=>'fa-lock'),
+	//	'main/maint' leave it in for crypto maintenance
 		'main/maint'		=> array('caption'=> 'ADLAN_PM_59', 'perm' => 'P'),
 
 
@@ -368,14 +369,14 @@ class private_msg_ui extends e_admin_ui
 					<td>".e107::getUserClass()->getName($row['limit_classnum'])."</td>
 					<td>
 						<div class='row'>
-							<div class='col-md-2'>".LAN_PLUGIN_PM_INBOX.":</div><div class='col-md-10'><input type='text' class='tbox form-control' size='5' name='inbox_count[{$row['limit_id']}]' value='{$row['inbox_count']}' /></div>
-							<div class='col-md-2'>".LAN_PLUGIN_PM_OUTBOX.":</div><div class='col-md-10'><input type='text' class='tbox form-control' size='5' name='outbox_count[{$row['limit_id']}]' value='{$row['outbox_count']}' /></div>
+							<div class='col-md-4'>".LAN_PLUGIN_PM_INBOX.":</div><div class='col-md-8'><input type='text' class='tbox form-control' size='5' name='inbox_count[{$row['limit_id']}]' value='{$row['inbox_count']}' /></div>
+							<div class='col-md-4'>".LAN_PLUGIN_PM_OUTBOX.":</div><div class='col-md-8'><input type='text' class='tbox form-control' size='5' name='outbox_count[{$row['limit_id']}]' value='{$row['outbox_count']}' /></div>
 						</div>
 					</td>
 					<td>
 						<div class='row'>
-							<div class='col-md-2'>".LAN_PLUGIN_PM_INBOX.":</div><div class='col-md-10'><input type='text' class='tbox form-control' size='5' name='inbox_size[{$row['limit_id']}]' value='{$row['inbox_size']}' /></div>
-							<div class='col-md-2'>".LAN_PLUGIN_PM_OUTBOX.":</div><div class='col-md-10'><input type='text' class='tbox form-control' size='5' name='outbox_size[{$row['limit_id']}]' value='{$row['outbox_size']}' /></div>
+							<div class='col-md-4'>".LAN_PLUGIN_PM_INBOX.":</div><div class='col-md-8'><input type='text' class='tbox form-control' size='5' name='inbox_size[{$row['limit_id']}]' value='{$row['inbox_size']}' /></div>
+							<div class='col-md-4'>".LAN_PLUGIN_PM_OUTBOX.":</div><div class='col-md-8'><input type='text' class='tbox form-control' size='5' name='outbox_size[{$row['limit_id']}]' value='{$row['outbox_size']}' /></div>
 						</div>
 					</td>
 					</tr>
@@ -440,14 +441,14 @@ class private_msg_ui extends e_admin_ui
 			<td>".e107::getUserClass()->uc_dropdown('newlimit_class', 0, 'guest,member,admin,classes')."</td>
 			<td>
 				<div class='row'>
-				<div class='col-md-2'>".LAN_PLUGIN_PM_INBOX.":</div><div class='col-md-10'><input type='text' class='tbox form-control' size='5' name='new_inbox_count' value='' /></div>
-				<div class='col-md-2'>".LAN_PLUGIN_PM_OUTBOX.":</div><div class='col-md-10'><input type='text' class='tbox form-control' size='5' name='new_outbox_count' value='' /></div>
+				<div class='col-md-4'>".LAN_PLUGIN_PM_INBOX.":</div><div class='col-md-8'><input type='text' class='tbox form-control' size='5' name='new_inbox_count' value='' /></div>
+				<div class='col-md-4'>".LAN_PLUGIN_PM_OUTBOX.":</div><div class='col-md-8'><input type='text' class='tbox form-control' size='5' name='new_outbox_count' value='' /></div>
 				</div>
 			</td>
 			<td>
 				<div class='row'>
-				<div class='col-md-2'>".LAN_PLUGIN_PM_INBOX.":</div><div class='col-md-10'><input type='text' class='tbox form-control' size='5' name='new_inbox_size' value='' /></div>
-				<div class='col-md-2'>".LAN_PLUGIN_PM_OUTBOX.":</div><div class='col-md-10'><input type='text' class='tbox form-control' size='5' name='new_outbox_size' value='' /></div>
+				<div class='col-md-4'>".LAN_PLUGIN_PM_INBOX.":</div><div class='col-md-8'><input type='text' class='tbox form-control' size='5' name='new_inbox_size' value='' /></div>
+				<div class='col-md-4'>".LAN_PLUGIN_PM_OUTBOX.":</div><div class='col-md-8'><input type='text' class='tbox form-control' size='5' name='new_outbox_size' value='' /></div>
 				</div>
 			</td>
 			</tr>
@@ -469,7 +470,7 @@ class private_msg_ui extends e_admin_ui
 
 
 
-		public function mainPageProcess()
+/*		public function mainPageProcess()
 		{
 			$pm_prefs = e107::pref('pm');
 			$mes = e107::getMessage();
@@ -516,17 +517,17 @@ class private_msg_ui extends e_admin_ui
 
 
 		}
-
+*/
 
 
 
 		public function maintPage()
 		{
-			if(isset($_POST['pm_maint_execute']))
+		/*	if(isset($_POST['pm_maint_execute']))
 			{
 				$this->mainPageProcess();
 			}
-
+		*/
 			if(isset($_POST['pm_maint_migrate']) || isset($_POST['pm_maint_rotate']))
 			{
 				$this->maintCryptoProcess();
@@ -537,7 +538,7 @@ class private_msg_ui extends e_admin_ui
 			$frm = e107::getForm();
 			$pmPrefs = e107::pref('pm');
 
-			$txt = "
+		/*	$txt = "
 			<fieldset id='plugin-pm-maint'>
 			<legend>".ADLAN_PM_62."</legend>
 			<form method='post' action='".e_SELF."?maint'>
@@ -583,7 +584,7 @@ class private_msg_ui extends e_admin_ui
 			</form>
 			</fieldset>
 			";
-
+		*/
 
 			$pm = new private_message();
 			$st = $pm->cryptoStatus();
@@ -700,7 +701,7 @@ class private_msg_ui extends e_admin_ui
 		 * 	Do PM DB maintenance
 		 *	@param array $opts of tasks key = sent|rec|blocked|expired  (one or more present). ATM value not used
 		 *	@return array where key is message type (E_MESSAGE_SUCCESS|E_MESSAGE_ERROR|E_MESSAGE_INFO etc), data is array of messages of that type (key = timestamp)
-		 */
+		
 		private function doMaint($opts, $pmPrefs)
 		{
 			if (!count($opts))
@@ -907,7 +908,7 @@ class private_msg_ui extends e_admin_ui
 			}
 			return $results;
 		}
-
+		 */
 
 
 		/**
@@ -917,7 +918,7 @@ class private_msg_ui extends e_admin_ui
 		 *	@param array $results - array of arrays as returned from doMaint()
 		 *	@param array|boolean $extra - optional additional information which is sorted into the main result according to keys - so use low numbers
 		 *	to make the entry appear at the beginning, and text strings to add to the end.
-		 */
+		
 		function makeLogEntry($results, $extra = FALSE)
 		{
 			$logPrefixes = array(E_MESSAGE_SUCCESS => 'Pass - ', E_MESSAGE_ERROR => 'Fail - ', E_MESSAGE_INFO => 'Info - ', E_MESSAGE_DEBUG => 'Debug - ');
@@ -941,7 +942,7 @@ class private_msg_ui extends e_admin_ui
 
 			return $res;
 		}
-
+		 */
 
 		function sendTestNotify()
 		{
