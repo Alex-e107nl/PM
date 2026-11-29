@@ -9,8 +9,8 @@
 |     $Author: Yvalni, Tgtje $
 +----------------------------------------------------------------------------+
 */
-define("LAN_PM", "Privé Bericht");
-define("LAN_PM_1", "verzend Privé Bericht");
+define("LAN_PM", "Priv&#233; Bericht");
+define("LAN_PM_1", "verzend Priv&#233; Bericht");
 define("LAN_PM_2", "Aan");
 define("LAN_PM_3", "Bekijk");
 define("LAN_PM_4", "Ledenklasse");

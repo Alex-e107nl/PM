@@ -251,13 +251,7 @@ $PM_TEMPLATE['show'] = "
 $PM_TEMPLATE['notify'] =
 "<div>
 <h4>".LAN_PM_101." {SITENAME}</h4>
-<table class='table table-striped'>
-<tr><td>".LAN_PM_102."</td><td>{USERNAME}</td></tr>
-<tr><td>".LAN_PM_103."</td><td>{PM_SUBJECT}</td></tr>
-<tr><td>".LAN_PM_108."</td><td>{PM_DATE}</td></tr>
-<tr><td>".LAN_PM_104."</td><td>{PM_ATTACHMENTS}</td></tr>
-</table>
-<table class='table'><tr><td class='text-center'><br />
-<a class='btn btn-primary btn-lg' href='{PM_URL}'>".LAN_PM_113."</a></td></tr>
+<table class='table'><tr><td class='text-left'><br />
+<h4><a href='{PM_URL}'>".LAN_PM_113."</a></h4></td></tr>
 </table>
 ";

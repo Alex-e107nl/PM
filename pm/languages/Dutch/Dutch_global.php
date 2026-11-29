@@ -10,7 +10,7 @@
 +----------------------------------------------------------------------------+
 */
 define("LAN_PLUGIN_PM_NAME", "Priv&#233; Messenger");
-define("LAN_PLUGIN_PM_DESCRIPTION", "Deze plugin is een volledig Privé Berichten systeem.");
+define("LAN_PLUGIN_PM_DESCRIPTION", "Deze plugin is een volledig Priv&#233; Berichten systeem.");
 define("LAN_PLUGIN_PM_URL_DEFAULT_LABEL", "Standaard");
 define("LAN_PLUGIN_PM_URL_DEFAULT_DESCR", "Standaard");
 define("LAN_PLUGIN_PM_INBOX", "Postvak in"); //inbox
