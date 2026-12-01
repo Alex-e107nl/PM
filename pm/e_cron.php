@@ -6,7 +6,7 @@
  * Released under the terms and conditions of the
  * GNU General Public License (http://www.gnu.org/licenses/gpl.txt)
  *
- * Plugin configuration module - gsitemap
+ * Plugin configuration module - pm (bulk PM cron handler)
  *
  * $Source: /cvs_backup/e107_0.8/e107_plugins/pm/e_cron.php,v $
  * $Revision$
@@ -26,8 +26,11 @@
 if (!defined('e107_INIT')) { exit; }
 
 
-//e107::includeLan(e_PLUGIN.'/pm/languages/English_mailer.php');
-e107::includeLan(e_PLUGIN.'/pm/languages/".e_LANGUAGE."/".e_LANGUAGE."_mailer.php');
+// Load the cron/mailer language strings (LAN_EC_PM_xx). The path is built with real
+// concatenation; includeLan() silently skips a missing file, so the constants would
+// stay undefined (and the cron admin page would fatal). In the admin area the
+// e_LANGUAGE path segment is auto-translated to the admin language.
+e107::includeLan(e_PLUGIN.'pm/languages/'.e_LANGUAGE.'/'.e_LANGUAGE.'_mailer.php');
 
 class pm_cron // include plugin-folder in the name.
 {
@@ -59,6 +62,10 @@ class pm_cron // include plugin-folder in the name.
 	 */
 	public function config()
 	{
+		// defset() guards: never fatal even if a site language has no *_mailer.php file.
+		defset('LAN_EC_PM_04', 'PM Handler');
+		defset('LAN_EC_PM_05', 'Process large sends of PMs');
+
 		$cron = array();
 		$cron[] = array(
 			'name' 			=> LAN_EC_PM_04,
@@ -138,7 +145,7 @@ class pm_cron // include plugin-folder in the name.
 
 		if ($pmRow && $this->claimQueuedSend($pmRow['gen_id']))
 		{
-			$this->logLine("\r\n\r\n".str_replace('[y]',$pmRow['gen_intdata'],LAN_EC_PM_06).date('D j M Y G:i:s'));
+			$this->logLine("\r\n\r\n".str_replace('[y]',$pmRow['gen_intdata'],defset('LAN_EC_PM_06', 'Start bulk PM processing for [y] recipients')).date('D j M Y G:i:s'));
 
 			$genId = (int) $pmRow['gen_id'];
 			$pmData = e107::unserialize($pmRow['gen_chardata']);
