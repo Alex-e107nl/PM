@@ -1,4 +1,4 @@
-# e107 Private Messenger (PM) — Enhanced Edition
+# e107 Private Messenger (PM) — Enhanced Edition 
 
 **A hardened, modern 3-pane private messaging plugin for e107 4.x (tested on 3.x) — with at-rest AES-256-GCM encryption, server-side full-mailbox search and Bootstrap numbered pagination.**
 
