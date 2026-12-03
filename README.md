@@ -16,7 +16,7 @@ versions, servers, and PHP versions currently in use.
 
 ## Badges
 
-[![e107](https://img.shields.io/badge/e107-2.4.x%20%7C%203.x-1f6feb)](https://e107.org)
+[![e107](https://img.shields.io/badge/e107-2.4.x-1f6feb)](https://e107.org)
 [![PHP](https://img.shields.io/badge/PHP-7.4%20%7C%208.x-777bb3)](https://www.php.net)
 [![Database](https://img.shields.io/badge/MySQL-5.7%20%7C%20MariaDB-4479a1)](https://mariadb.org)
 [![UI](https://img.shields.io/badge/UI-Bootstrap_5-7952b3)](https://getbootstrap.com)
