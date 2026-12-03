@@ -22,7 +22,7 @@ versions, servers, and PHP versions currently in use.
 [![UI](https://img.shields.io/badge/UI-Bootstrap_5-7952b3)](https://getbootstrap.com)
 [![Encryption](https://img.shields.io/badge/crypto-AES--256--GCM-2ea44f)](https://en.wikipedia.org/wiki/Galois/Counter_Mode)
 [![Version](https://img.shields.io/badge/version-3.3-success)](#)
-[![License](https://img.shields.io/badge/license-GPL--2.0-blue)](https://www.gnu.org/licenses/old-licenses/gpl-3.0.html)
+[![License](https://img.shields.io/badge/license-GPL--3.0-blue)](https://www.gnu.org/licenses/old-licenses/gpl-3.0.html)
 
 ---
 
