@@ -538,53 +538,7 @@ class private_msg_ui extends e_admin_ui
 			$frm = e107::getForm();
 			$pmPrefs = e107::pref('pm');
 
-		/*	$txt = "
-			<fieldset id='plugin-pm-maint'>
-			<legend>".ADLAN_PM_62."</legend>
-			<form method='post' action='".e_SELF."?maint'>
-			<table class='table adminform'>
-			<colgroup>
-				<col class='col-label' />
-				<col class='col-control' />
-			</colgroup>
-			<tbody>
-			<tr>
-				<td>".ADLAN_PM_63."</td>
-				<td>".$frm->radio_switch('pm_maint_sent', '', LAN_YES, LAN_NO)."</td>
-			</tr>
-			<tr>
-				<td>".ADLAN_PM_64."</td>
-				<td>".$frm->radio_switch('pm_maint_rec', '', LAN_YES, LAN_NO)."</td>
-			</tr>
-			<tr>
-				<td>".ADLAN_PM_65."</td>
-				<td>".$frm->radio_switch('pm_maint_blocked', '', LAN_YES, LAN_NO)."</td>
-			</tr>
-			";
-
-			if ($pmPrefs['read_timeout'] || $pmPrefs['unread_timeout'])
-			{
-				$txt .= "
-				<tr>
-					<td>".ADLAN_PM_71."</td>
-					<td>".$frm->radio_switch('pm_maint_expired', '', LAN_YES, LAN_NO)."</td>
-				</tr>";
-			}
-
-			$txt .= "
-			<tr>
-				<td>".ADLAN_PM_78."</td>
-				<td>".$frm->radio_switch('pm_maint_attach', '', LAN_YES, LAN_NO)."</td>
-			</tr>
-			</tbody>
-			</table>
-			<div class='buttons-bar center'>
-				".$frm->admin_button('pm_maint_execute','no-value','delete', LAN_GO)."
-			</div>
-			</form>
-			</fieldset>
-			";
-		*/
+		$txt = '';
 
 			$pm = new private_message();
 			$st = $pm->cryptoStatus();
