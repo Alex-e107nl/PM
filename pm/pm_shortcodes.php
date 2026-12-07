@@ -254,12 +254,18 @@ if(!class_exists('plugin_pm_pm_shortcodes'))
 					$author = htmlspecialchars($this->var['from_name'], ENT_QUOTES, 'UTF-8');
 					$quoted = e107::getParser()->toHTML($this->var['pm_text'], true);
 					$value = "<p><br></p><blockquote><p><em>{$author}</em></p>{$quoted}</blockquote><p><br></p>";
+					// Encode the finished quote for the text box so the editor gets the same
+					// HTML the message view shows. Without this, the browser decodes it once
+					// and rich-text editors can execute event handlers (XSS).
+					$value = htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 				}
 				elseif(vartrue($this->var['pm_is_draft']))
 				{
 					// Draft edit: reload the saved draft text into the editor.
 					// A plain reply (no quote checked) must start with an empty editor.
 					$value = $this->var['pm_text'];
+					// Encode draft text the same way so it round-trips intact.
+					$value = htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 				}
 			}
 

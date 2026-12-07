@@ -267,7 +267,7 @@
 					$PM_INBOX_EMPTY = $this->updateTemplate($PM_INBOX['empty']);
 					$PM_INBOX_FOOTER = $this->updateTemplate($PM_INBOX['end']);
 			*/
-			$txt = "<form method='post' action='" . $pmFormAction . ">";
+			$txt = "<form method='post' action='" . $pmFormAction . "'>";
 			$txt .= $tp->parseTemplate($PM_INBOX['start'], true, $sc);
 
 			if($pmlist['total_messages'])
@@ -340,7 +340,7 @@
 					$PM_OUTBOX_EMPTY = $this->updateTemplate($PM_OUTBOX['empty']);
 					$PM_OUTBOX_FOOTER = $this->updateTemplate($PM_OUTBOX['end']);
 			*/
-			$txt = "<form method='post' action='" . $pmFormAction . ">";
+			$txt = "<form method='post' action='" . $pmFormAction . "'>";
 			$txt .= $tp->parseTemplate($PM_OUTBOX['start'], true, $sc);
 
 			if($pmlist['total_messages'])
@@ -504,7 +504,7 @@
 					$PM_BLOCKED_FOOTER  = $this->updateTemplate($PM_BLOCKED['end']);
 			*/
 
-			$txt = "<form method='post' action='" . $pmFormAction . ">";
+			$txt = "<form method='post' action='" . $pmFormAction . "'>";
 			$txt .= $tp->parseTemplate($PM_BLOCKED['start'], true, $sc);
 
 			if($pmTotalBlocked = count($pmBlocks))
@@ -812,7 +812,7 @@
 		$sc->pmNextPrev = array('start' => $start, 'total' => $draftlist['total_messages']);
 		$sc->wrapper('pm');
 
-		$txt = "<form method='post' action='" . $pmFormAction . ">";
+		$txt = "<form method='post' action='" . $pmFormAction . "'>";
 		$txt .= $tp->parseTemplate($PM_DRAFTS['start'], true, $sc);
 
 		if($draftlist['total_messages'])
