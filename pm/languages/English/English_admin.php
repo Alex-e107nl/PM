@@ -96,4 +96,6 @@ return [
     'ADLAN_PM_159' => "Use the WYSIWYG editor for the message body (safe front-end version; users without HTML-posting rights get a plain text area).",
     'ADLAN_PM_160' => "Migration: %d scanned, %d encrypted, %d failed.",
     'ADLAN_PM_161' => "Messages still stored in plaintext",
+    'ADLAN_PM_QUOTE_READONLY' => "Non-editable quotes",
+    'ADLAN_PM_QUOTE_READONLY_HELP' => "When enabled, quoted text in the PM reply form becomes non-editable (cannot be modified or deleted). This works best with HugeRTE/TinyMCE 6+ editors. Note: BBCode mode may show HTML markup. This is a UX enhancement only, not a security feature.",
 ];

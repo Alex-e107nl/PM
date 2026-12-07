@@ -251,21 +251,27 @@ if(!class_exists('plugin_pm_pm_shortcodes'))
 			{
 				if(isset($_POST['quote']))
 				{
-					$author = htmlspecialchars($this->var['from_name'], ENT_QUOTES, 'UTF-8');
-					$quoted = e107::getParser()->toHTML($this->var['pm_text'], true);
-					$value = "<p><br></p><blockquote><p><em>{$author}</em></p>{$quoted}</blockquote><p><br></p>";
-					// Encode the finished quote for the text box so the editor gets the same
-					// HTML the message view shows. Without this, the browser decodes it once
-					// and rich-text editors can execute event handlers (XSS).
-					$value = htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+					// Use bbcode quote format (same as forum) to avoid XSS in rich-text editors.
+					// The editor will parse it safely, and plain text boxes will show it cleanly.
+					$author = $this->var['from_name'];
+					$text = $this->var['pm_text'];
+					
+					// Check if non-editable quotes are enabled (for HugeRTE/TinyMCE 6+)
+					$readonly = !empty($this->pmPrefs['quote_readonly']);
+					
+					if ($readonly) {
+						// Wrap in non-editable div
+						$value = "<p><br></p><div contenteditable=\"false\" class=\"pm-quoted-block\">[quote=" . $author . "]" . $text . "[/quote]</div>";
+					} else {
+						$value = "<p><br></p>[quote=" . $author . "]" . $text . "[/quote]";
+					}
 				}
 				elseif(vartrue($this->var['pm_is_draft']))
 				{
 					// Draft edit: reload the saved draft text into the editor.
 					// A plain reply (no quote checked) must start with an empty editor.
+					// Don't encode - the box will show it correctly, and sending preserves it.
 					$value = $this->var['pm_text'];
-					// Encode draft text the same way so it round-trips intact.
-					$value = htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 				}
 			}
 

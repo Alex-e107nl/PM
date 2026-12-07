@@ -148,6 +148,7 @@ class private_msg_ui extends e_admin_ui
 			'pm_max_send'   => array('title'=> ADLAN_PM_81,  'tab'=>1, 'type' => 'number', 'data' => 'int', 'help'=>ADLAN_PM_82),
 			'perpage'	    => array('title'=> ADLAN_PM_24,  'tab'=>0, 'type' => 'number', 'data' => 'int', 'help'=>''),
 			'maxlength'     => array('title'=> ADLAN_PM_84,  'tab'=>1, 'type' => 'number', 'data' => 'int', 'help'=>ADLAN_PM_85, 'writeParms'=>array('post'=>'chars.')),
+			'quote_readonly'=> array('title'=> ADLAN_PM_QUOTE_READONLY, 'tab'=>0, 'type' => 'boolean', 'data' => 'str', 'help'=>ADLAN_PM_QUOTE_READONLY_HELP),
 
 
 		);

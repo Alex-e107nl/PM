@@ -105,3 +105,5 @@ define("ADLAN_PM_158", "Sommige berichten konden niet worden versleuteld. Voer o
 define("ADLAN_PM_159", "Gebruik de WYSIWYG-editor voor de berichttekst (veilige front-endversie; gebruikers zonder HTML-rechten krijgen een gewoon tekstveld).");
 define("ADLAN_PM_160", "Migratie: %d gelezen, %d versleuteld, %d mislukt.");
 define("ADLAN_PM_161", "Berichten nog opgeslagen in platte tekst");
+define("ADLAN_PM_QUOTE_READONLY", "Niet-bewerkbare quotes");
+define("ADLAN_PM_QUOTE_READONLY_HELP", "Indien ingeschakeld wordt geciteerde tekst in het PM-antwoordformulier niet-bewerkbaar (kan niet worden gewijzigd of verwijderd). Dit werkt het beste met HugeRTE/TinyMCE 6+ editors. Let op: BBCode-modus kan HTML-markup tonen. Dit is alleen een UX-verbetering, geen beveiligingsfunctie.");

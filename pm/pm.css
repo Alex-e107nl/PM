@@ -716,4 +716,21 @@
 }
 [data-bs-theme=dark] .selectize-control.single .selectize-input.dropdown-active:after {
   border-color: transparent transparent var(--bs-body-color, #dee2e6) transparent;
+}/* Non-editable quote block (for HugeRTE/TinyMCE 6+ when quote_readonly is enabled) */
+.pm-quoted-block {
+  background-color: #f5f5f5;
+  border-left: 3px solid #ddd;
+  padding: 10px;
+  margin: 10px 0;
+  opacity: 0.95;
+}
+
+.pm-quoted-block:focus {
+  outline: 2px solid #ccc;
+}
+
+/* Dark mode support */
+[data-bs-theme=dark] .pm-quoted-block {
+  background-color: var(--bs-tertiary-bg, #2b3035);
+  border-left-color: var(--bs-border-color, #495057);
 }
