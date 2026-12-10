@@ -246,41 +246,37 @@ if(!class_exists('plugin_pm_pm_shortcodes'))
 		public function sc_pm_form_message()
 		{
 			$value = '';
+			$tp = e107::getParser();
+			$wysiwyg = (bool) varset($this->pmPrefs['wysiwyg'], 1);
 
 			if(vartrue($this->var['pm_text']))
 			{
+				$stored = (string) $this->var['pm_text'];
+				$richText = e107::wysiwyg($wysiwyg, true) !== 'bbcode' && check_class(e107::getPref('post_html', e_UC_MAINADMIN));
+				$text = null;
+
 				if(isset($_POST['quote']))
 				{
-					// Use bbcode quote format (same as forum) to avoid XSS in rich-text editors.
-					// The editor will parse it safely, and plain text boxes will show it cleanly.
-					$author = $this->var['from_name'];
-					$text = $this->var['pm_text'];
-					
-					// Check if non-editable quotes are enabled (for HugeRTE/TinyMCE 6+)
-					$readonly = !empty($this->pmPrefs['quote_readonly']);
-					
-					if ($readonly) {
-						// Wrap in non-editable div
-						$value = "<p><br></p><div contenteditable=\"false\" class=\"pm-quoted-block\">[quote=" . $author . "]" . $text . "[/quote]</div>";
-					} else {
-						$value = "<p><br></p>[quote=" . $author . "]" . $text . "[/quote]";
-					}
+					$quote = "[quote=" . $tp->attributeValue($this->var['from_name']) . "]" . str_replace(array('[html]', '[/html]'), '', $stored) . "[/quote]";
+					$text = !empty($this->pmPrefs['quote_readonly'])
+						? "<p><br></p><div contenteditable=\"false\" class=\"pm-quoted-block\">" . $quote . "</div>"
+						: "<p><br></p>" . $quote;
 				}
 				elseif(vartrue($this->var['pm_is_draft']))
 				{
-					// Draft edit: reload the saved draft text into the editor.
-					// A plain reply (no quote checked) must start with an empty editor.
-					// Don't encode - the box will show it correctly, and sending preserves it.
-					$value = $this->var['pm_text'];
+					$text = ($richText && strpos($stored, '[html]') === 0)
+						? str_replace(array('&quot;', '&#039;', '&#092;', '&amp;quot;', '&amp;#039;'), array('"', "'", '\\', '&quot;', '&#039;'), $stored)
+						: $stored;
+				}
+
+				if($text !== null)
+				{
+					$value = $richText ? htmlspecialchars($text, ENT_NOQUOTES | ENT_SUBSTITUTE, 'UTF-8') : $tp->post_toForm($text);
 				}
 			}
 
 			$options = array(
-				// WYSIWYG (safe front version, same as submitnews/forum): the site's
-				// front-end editor - only members of the 'post_html' class get the
-				// HTML editor, everyone else falls back to the safe bbcode text area.
-				// Plugin pref 'wysiwyg' = 0 forces the plain text area for everybody.
-				'wysiwyg' => (bool) varset($this->pmPrefs['wysiwyg'], 1),
+				'wysiwyg' => $wysiwyg,
 			);
 
 			if(!empty($this->pmPrefs['maxlength']))

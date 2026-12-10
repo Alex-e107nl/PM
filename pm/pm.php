@@ -1264,6 +1264,23 @@
 		$right_html = $pm_alerts . $right_html;
 	}
 
+		// Inject mobile back button (feedreader style)
+	$backUrl = pm_url($pm_folder);
+	$backBtn = '<button class="pm-back-btn d-lg-none me-2 mt-1" onclick="window.location.href=\'' . $backUrl . '\'" aria-label="Back to list"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>';
+	
+	// For message view: inject into .pm-msg-head with flexbox
+	if (strpos($right_html, 'pm-msg-head') !== false) {
+		$right_html = preg_replace(
+			'/<header class=[\'"]pm-msg-head[\'"]>\s*(<h2[^>]*>.*?<\/h2>\s*<div class=[\'"]pm-msg-meta[\'"]>.*?<\/div>)/s',
+			'<header class="pm-msg-head d-flex align-items-start">' . $backBtn . '<div class="flex-grow-1">$1</div>',
+			$right_html,
+			1
+		);
+	} else {
+		// For compose/draft/reply view: prepend back button at the top
+		$right_html = '<div class="pm-mobile-header d-lg-none pb-2">' . $backBtn . '</div>' . $right_html;
+	}
+
 	// Compose layout
 	$pm_active = ($action === 'send') ? 'send' : $pm_folder;
 	$left_html = $pm->renderFolderNav($pm_active);
@@ -1331,11 +1348,20 @@
 	})();
 </script>";
 
-	$layout = '<div class="pm-3pane h-100">'
+	// Mobile single-pane view JavaScript (only activates on mobile)
+	$mobilejs = '<script src="' . e_HTTP . 'e107_plugins/pm/pm_mobile.js"></script>';
+
+	// Determine mobile view based on what's being displayed
+	$mobileView = 'list';
+	if ($action === 'show' || $action === 'reply' || $action === 'send' || $action === 'draft') {
+		$mobileView = 'message';
+	}
+	
+	$layout = '<div class="pm-3pane h-100" data-view="' . $mobileView . '">'
 		. '<nav class="pm-sidebar border-end" aria-label="Folders">' . $left_html . '</nav>'
 		. '<div class="pm-list border-end d-flex flex-column overflow-auto">' . $searchbox . $middle_html . '</div>'
 		. '<div class="pm-pane overflow-auto">' . $right_html . '</div>'
-		. '</div>' . $searchjs;
+		. '</div>' . $searchjs . $mobilejs;
 
 	$ns->tablerender(LAN_PM, $layout, 'PM');
 
