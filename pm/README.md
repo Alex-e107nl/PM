@@ -1,6 +1,6 @@
 # e107 Private Messenger (PM) — Enhanced Edition
 
-**A hardened, modern 3-pane private messaging plugin for e107 2.3.13+ (tested on 2.3.13+) — with at-rest AES-256-GCM encryption, server-side full-mailbox search and Bootstrap numbered pagination.**
+**A hardened, modern 3-pane private messaging plugin for e107 2.4+ (tested on 2.3.13+) — with at-rest AES-256-GCM encryption, server-side full-mailbox search and Bootstrap numbered pagination.**
 
 ---
 
@@ -16,7 +16,7 @@ versions, servers, and PHP versions currently in use.
 
 ## Badges
 
-[![e107](https://img.shields.io/badge/e107-2.3.13%2B-1f6feb)](https://e107.org) [![Version](https://img.shields.io/badge/version-3.4-blue)](https://github.com/alex-e107nl/pm-plugin/releases)
+[![e107](https://img.shields.io/badge/e107-2.4%2B-1f6feb)](https://e107.org) [![Version](https://img.shields.io/badge/version-3.4-blue)](https://github.com/alex-e107nl/pm-plugin/releases)
 [![PHP](https://img.shields.io/badge/PHP-7.4%20%7C%208.x-777bb3)](https://www.php.net)
 [![Database](https://img.shields.io/badge/MySQL-5.7%20%7C%20MariaDB-4479a1)](https://mariadb.org)
 [![UI](https://img.shields.io/badge/UI-Bootstrap_5-7952b3)](https://getbootstrap.com)
@@ -62,7 +62,7 @@ versions, servers, and PHP versions currently in use.
 
 ## Prerequisites
 
-- **e107 2.3.13+** with a working plugin system (tested on 3.x)
+- **e107 2.4+** with a working plugin system (tested on 3.x)
 - **PHP ≥ 7.4** with the `openssl` and `mbstring` extensions enabled
 - **MySQL 5.7+ / MariaDB 10.3+**
 - A Bootstrap 5 based e107 theme (recommended — the UI and numbered pager are built on it)
