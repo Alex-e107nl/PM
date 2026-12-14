@@ -1,6 +1,6 @@
 # e107 Private Messenger (PM) — Enhanced Edition
 
-**A hardened, modern 3-pane private messaging plugin for e107 2.4+ (tested on 2.3.13+) — with at-rest AES-256-GCM encryption, server-side full-mailbox search and Bootstrap numbered pagination.**
+**A hardened, modern 3-pane private messaging plugin for e107 2.4+ (tested on 2.4+) — with at-rest AES-256-GCM encryption, server-side full-mailbox search and Bootstrap numbered pagination.**
 
 ---
 
@@ -52,7 +52,7 @@ versions, servers, and PHP versions currently in use.
 
 | Layer | Technology |
 |---|---|
-| CMS | [e107](https://e107.org) 2.3.13+ or 3.x (`e_admin_dispatcher`, `e_admin_ui`, shortcode/parser pipeline) |
+| CMS | [e107](https://e107.org) 2.4+ (`e_admin_dispatcher`, `e_admin_ui`, shortcode/parser pipeline) |
 | Language | PHP 7.4+ (tested on PHP 8.3), no Composer dependencies |
 | Database | MySQL 5.7+ / MariaDB 10.3+ (`#private_msg`, `#private_msg_block`, `#private_msg_draft`) |
 | Cryptography | OpenSSL (`openssl_encrypt` / `openssl_decrypt`), AES-256-GCM, `random_bytes()` nonces |
@@ -62,7 +62,7 @@ versions, servers, and PHP versions currently in use.
 
 ## Prerequisites
 
-- **e107 2.4+** with a working plugin system (tested on 3.x)
+- **e107 2.4+** with a working plugin system (tested on 2.4+)
 - **PHP ≥ 7.4** with the `openssl` and `mbstring` extensions enabled
 - **MySQL 5.7+ / MariaDB 10.3+**
 - A Bootstrap 5 based e107 theme (recommended — the UI and numbered pager are built on it)
