@@ -97,7 +97,9 @@ if(!isset($template))
     </li>
     <li class='px-3 py-1 text-muted'>{PM_OUTBOX_TOTAL} ".LAN_PM_36.", {PM_OUTBOX_UNREAD} ".LAN_PM_37." {PM_OUTBOX_FILLED}</li>
   </ul>
-  {PM_SEND_PM_LINK}
+  <div class='mt-2'>
+    <a href='" . pm_url('send') . "' class='btn btn-primary btn-sm'>" . LAN_PLUGIN_PM_NEW . "</a>
+  </div>
   {PM_BLOCKED_SENDERS_MANAGE}
 </nav>";
 }

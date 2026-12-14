@@ -31,7 +31,7 @@ $outboxUrl  = pm_url('outbox');
 $blockedUrl = pm_url('blocked');
 $composeUrl = pm_url('send');
 
-$PM_MENU_WRAPPER['PM_SEND_PM_LINK']          = "<a class='btn btn-sm btn-primary w-100 mt-2' href='" . $composeUrl . "'>" . LAN_PLUGIN_PM_NEW . "</a>";
+$PM_MENU_WRAPPER['PM_MENU_SEND_BUTTON']          = "<a class='btn btn-sm btn-primary w-100 mt-2' href='" . $composeUrl . "'>" . LAN_PLUGIN_PM_NEW . "</a>";
 $PM_MENU_WRAPPER['PM_INBOX_FILLED']          = "<span class='badge text-bg-secondary'>[{---}%]</span>";
 $PM_MENU_WRAPPER['PM_OUTBOX_FILLED']         = "<span class='badge text-bg-secondary'>[{---}%]</span>";
 $PM_MENU_WRAPPER['PM_NEWPM_ANIMATE']         = "<a href='" . $inboxUrl . "' class='text-decoration-none'>{---}</a>";
@@ -60,6 +60,6 @@ $PM_MENU_TEMPLATE = "
       <span>{PM_OUTBOX_TOTAL} " . LAN_PM_36 . ", {PM_OUTBOX_UNREAD} " . LAN_PM_37 . " {PM_OUTBOX_FILLED}</span>
     </li>
   </ul>
-  {PM_SEND_PM_LINK}
+  <a class='btn btn-primary w-100 mt-2' href='" . $composeUrl . "'>" . LAN_PLUGIN_PM_NEW . "</a>
   {PM_BLOCKED_SENDERS_MANAGE}
 </nav>";
